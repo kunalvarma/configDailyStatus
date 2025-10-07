@@ -21,7 +21,7 @@
             e.preventDefault();
             const name = document.getElementById('name').value;
             const tasks = document.getElementById('tasks').value;
-            fetch('/saveStatus.pl', {
+            fetch('/saveStatus', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name, tasks })
@@ -31,4 +31,5 @@
         }
     </script>
 </body>
+
 </html>
