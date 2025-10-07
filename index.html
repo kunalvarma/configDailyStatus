@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Status</title>
+</head>
+<body>
+    <div style="text-align: center;">
+        <form id="statusForm" onsubmit="submitStatus(event)">
+            <label for="name">Name:</label>
+            <input id="name" name="name"><br><br>
+            <label for="tasks">Tasks Completed:</label><br>
+            <textarea id="tasks" name="tasks" rows="4" cols="50"></textarea><br><br>
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+
+    <script>
+        function submitStatus(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const tasks = document.getElementById('tasks').value;
+            fetch('/saveStatus.pl', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, tasks })
+            }).then(() => {
+                alert('Status saved!');
+            });
+        }
+    </script>
+</body>
+</html>
